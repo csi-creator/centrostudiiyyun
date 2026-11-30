@@ -4,6 +4,7 @@
 # Vecchi indirizzi WordPress -> nuovi indirizzi
 /blog/:pagina/                      /:pagina/                   301
 /cornerstones/registrazioni-video/  /registrazioni-video-e-audio/  301
+/registrazioni-video/                /registrazioni-video-e-audio/  301
 /cornerstones/:pagina/              /:pagina/                   301
 /cornerstones/prelievi-e-innesti-testuali-testi-e-link-download-e-book/:pagina/  /:pagina/  301
 /category/:categoria/               /:categoria/                301
