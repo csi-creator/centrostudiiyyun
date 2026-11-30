@@ -3,8 +3,9 @@ import pdfCatalogo from '../data/pdf.json';
 
 interface Props { ids: string[] }
 const { ids } = Astro.props;
-// "*" = tutti i PDF del catalogo
-const elenco = ids.includes('*') ? pdfCatalogo : ids.map((id) => pdfCatalogo.find((p) => p.id === id)).filter((p) => p !== undefined);
+// "*" = tutti i PDF del catalogo. Si mostrano solo quelli con un `url` compilato.
+const scelti = ids.includes('*') ? pdfCatalogo : ids.map((id) => pdfCatalogo.find((p) => p.id === id));
+const elenco = scelti.filter((p) => p !== undefined && p.url.trim() !== '');
 ---
 {elenco.length > 0 && (
   <div class="pdf-list">
@@ -14,7 +15,7 @@ const elenco = ids.includes('*') ? pdfCatalogo : ids.map((id) => pdfCatalogo.fin
         {'descrizione' in p && p.descrizione && <p>{p.descrizione}</p>}
         <p>PDF · {p.mb.toLocaleString('it-IT')} MB</p>
         <div class="azioni">
-          <a class="btn" href={`/pdf/${p.file}`} target="_blank" rel="noopener">Leggi / Scarica</a>
+          <a class="btn" href={p.url} target="_blank" rel="noopener">Leggi / Scarica</a>
         </div>
       </article>
     ))}

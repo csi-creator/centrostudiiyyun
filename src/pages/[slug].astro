@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PdfList from '../components/PdfList.astro';
 import Mappa from '../components/Mappa.astro';
+import pdfCatalogo from '../data/pdf.json';
 
 export async function getStaticPaths() {
   const pagine = await getCollection('pagine', ({ data }) => !data.bozza);
@@ -12,7 +13,9 @@ export async function getStaticPaths() {
 const { pagina } = Astro.props;
 const { Content } = await render(pagina);
 const { title, header, pdfs, elenco } = pagina.data;
-const vuota = !pagina.body?.trim() && !pdfs && !elenco;
+// PDF effettivamente visibili (con url compilato in pdf.json)
+const pdfVisibili = (pdfs ?? []).some((id) => pdfCatalogo.some((p) => (id === '*' || p.id === id) && p.url.trim() !== ''));
+const vuota = !pagina.body?.trim() && !pdfVisibili && !elenco;
 
 const articoli = elenco === 'articoli'
   ? (await getCollection('articoli', ({ data }) => !data.bozza)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())

@@ -1,9 +1,5 @@
 # Regole di redirect per Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/redirects/)
 
-# PDF e video stanno su Cloudflare R2, fuori dal repository.
-# Per cambiare servizio basta modificare l'indirizzo qui sotto.
-/pdf/*    https://R2-DA-CONFIGURARE.r2.dev/pdf/:splat    302
-/media/*  https://R2-DA-CONFIGURARE.r2.dev/media/:splat  302
 
 # Vecchi indirizzi WordPress -> nuovi indirizzi
 /blog/:pagina/                      /:pagina/                   301
