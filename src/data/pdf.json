@@ -1,0 +1,34 @@
+[
+  {
+    "id": "simboli-segreti-dei-rosacroce",
+    "titolo": "Simboli segreti dei Rosacroce",
+    "descrizione": "Geheime Figuren der Rosenkreuzer, XVI° - XVII° secolo",
+    "file": "simboli-segreti-dei-rosacroce.pdf",
+    "mb": 3.9
+  },
+  {
+    "id": "dizionario-biblico-a-l",
+    "titolo": "Dizionario Enciclopedico della Bibbia (A-L)",
+    "file": "dizionario-biblico-a-l.pdf",
+    "mb": 3.9
+  },
+  {
+    "id": "dizionario-biblico-m-z",
+    "titolo": "Dizionario Enciclopedico della Bibbia (M-Z)",
+    "file": "dizionario-biblico-m-z.pdf",
+    "mb": 2.6
+  },
+  {
+    "id": "bibbia-di-gerusalemme",
+    "titolo": "Bibbia di Gerusalemme",
+    "file": "bibbia-di-gerusalemme.pdf",
+    "mb": 44.6
+  },
+  {
+    "id": "dizionario-biblico-gbu",
+    "titolo": "Dizionario Biblico GBU",
+    "descrizione": "I.H. Marshal, A.R. Millard, J.I. Packer, D.J. Wiseman",
+    "file": "dizionario-biblico-gbu.pdf",
+    "mb": 102.4
+  }
+]

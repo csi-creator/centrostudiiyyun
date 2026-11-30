@@ -1,0 +1,104 @@
+{
+  "_nota": "Contenuti della pagina iniziale. Modifica i testi qui; le immagini stanno in public/img/home/.",
+  "apertura": {
+    "titolo": "In Cammino verso il Linguaggio",
+    "testo": "\"I Limiti del mio Linguaggio sono i Limiti del mio Mondo\"..... \"Vieni e Guarda\"..... \"E tutto il popolo vide le Voci\"",
+    "sfondo": "/img/home/Sfondi-desktop-fulmini-3.jpg",
+    "pulsanti": [
+      {
+        "testo": "Faremo",
+        "url": "/passi/"
+      },
+      {
+        "testo": "Ascolteremo",
+        "url": "/voci/",
+        "stile": "chiaro"
+      }
+    ]
+  },
+  "corone": {
+    "titolo": "Naasè ve'Nishmà",
+    "sottotitolo": "Le Corone del Dono",
+    "voci": [
+      {
+        "titolo": "Incontri in presenza e on-line",
+        "url": "/incontri-in-presenza-e-on-line/",
+        "icona": "incontri"
+      },
+      {
+        "titolo": "Prelievi e Innesti Testuali. Testi e Link download e-book",
+        "url": "/prelievi-e-innesti-testuali-testi-e-link-download-e-book/",
+        "icona": "libro"
+      },
+      {
+        "titolo": "Registrazioni Video e Audio",
+        "url": "/registrazioni-video-e-audio/",
+        "icona": "video"
+      }
+    ]
+  },
+  "sepher": {
+    "titolo": "Sèpher",
+    "sottotitolo": "La Via del Libro",
+    "sfondo": "/img/home/facefirebook.jpg",
+    "voci": [
+      {
+        "titolo": "Qabbalah e Tradizione ebraica",
+        "sottotitolo": "Rivelazione e Profezia",
+        "testo": "Elementi, Figure e Dimensioni del Pensiero Cabalistico",
+        "url": "/qabbalah-e-tradizione-ebraica/",
+        "immagine": "/img/home/qabbalah-word-300x178.jpg"
+      },
+      {
+        "titolo": "Lectio Divina e STUDI BIBLICI",
+        "sottotitolo": "Letture ed Atti di ermeneutica spirituale",
+        "testo": "Come riconsegnare il Secretum di riattivazione dell'Antica Memoria e Identità dell'Umanità Originale, mentre siamo ancora prigionieri nel Sogno che ci cristallizza nell'Incantesimo del'Egitto-Babele dell'Esilio, nell'Illusione della Sensorialità Tridimensionale della 'Omniparente Materia' che costituisce il nostro Spazio-Tempo? Non solo attraverso una rinnovata Ermeneutica Spirituale, Tradizione o Scrittura di un Liber T formato di Lettere di Luce, operata dalla Resurrezione dell'Intelligenza Spirituale deposta nella Tomba della Scrittura, aperta dallo Spirito Ri-creatore stesso, ma anche, e soprattutto, grazie ad Atti Liberatori estratti dall'Acqua Viva e applicati nel Fuoco, sciolti dal Corpo della Lettera di Terra e trasmessi nell'Aria, emessa dal Respiro dei suoi Testimoni, forgiati al Risveglio nel Vulcano di Luce.",
+        "url": "/lectio-divina-e-studi-biblici/",
+        "immagine": "/img/home/rembrandt_and_co1-283x300.jpg"
+      },
+      {
+        "titolo": "Tradizione Orientale e Occidentale",
+        "sottotitolo": "Autori e Testi per la Trasmissione della Lingua Sacra Universale",
+        "testo": null,
+        "url": "/tradizione-orientale-e-occidentale/",
+        "immagine": "/img/home/rosa-dei-32-venti-300x244.jpg"
+      },
+      {
+        "titolo": "Manifesti ROSACROCE",
+        "sottotitolo": "I 3 'LIBRI' all'Alba della Tras-missione moderna del Linguaggio dello Spirito di Profezia",
+        "testo": "Nelle Scuole Misteriche sorte dall'Appello della Rosacroce del '600 riecheggia la Voce dell'Aurea Catena di Maestri del Soffio e del Nome, in grado di fissare sulle Pietre della Cripta della Parola Vivente, nella Sintesi di una Scrittura, il Fuoco della Resurrezione della Luce che guida alla Vita. Nella Tomba di Christian Rosenkreutz giace intatto il Trono di Gloria che custodisce le Chiavi Magnetiche del Tesoro di Luce. Il ricollegamento iniziatico alla Tradizione cabalistica dei primi circoli ashkenaziti della Germania medioevale ri-vela le modalità originarie di interconnessione tra i primi Testi, sorti come Letteratura della Qabbalah ebraica manifestata, e la Tradizione esoterica di matrice ermetica, gnostica, cristiana ed islamica, riuniti all'ombra delle ali dell'Unico Spirito nel Santo dei Santi, nella 'Dimora Sancti Spiritus'.",
+        "url": "/manifesti-rosacroce/",
+        "immagine": "/img/home/Cripta-Christian-Rosenkreutz.jpg"
+      },
+      {
+        "titolo": "Alchimia del Verbo",
+        "sottotitolo": "Ἐν ἀρχῇ ἦν ὁ λόγος - בראשית",
+        "testo": "πάντα δι᾽αὐτοῦ ἐγένετο, καὶ χωϱὶς αὐτοῦ ἐγένετο οὐδὲ ἕν ὂ γέγονεν. 'Tutto è stato fatto per mezzo di lui e senza di lui nulla è stato fatto di ciò che esiste.' Il Corpus Vivente dell'Anima-Spirito, creatura Trasmutante dotata di un Sistema di Respirazione che dal battesimo d'Acqua permette il passaggio al Battesimo di Fuoco per un Corpo di Luce che possa riempire di Gloria il Mondo intero. Da Piccola a Grande Opera.",
+        "url": "/alchimia-del-verbo/",
+        "immagine": "/img/home/Teste-dOro.jpg"
+      },
+      {
+        "titolo": "Insegnamenti e Sentieri INIZIATICI",
+        "sottotitolo": "Riflessioni e Approfondimenti sul Cammino della Realizzazione Spirituale",
+        "testo": "Arte, Scienza, Religione, Filosofia sono solo 4 delle modalità con le quali il Pensiero Umano ha cercato e cerca di trovare relazioni conoscitive e creative con la Realtà che lo circonda. Ma l'Esperienza Diretta di ciò che può venir indicato col termine di Essere, Verità, Bene, Giustizia, Amore, Realtà o Dio, non è ancora stata vissuta dalla stragrande maggioranza degli esseri umani. Qui, sul piano spaziotemporale tridimensionale esteriore, qualunque produzione, appartenente ad una delle categorie succitate, non porta all'esperienza di quella dimensione che è la Vera Realtà. Il Cammino Iniziatico, che di fatto è frutto di una Scienza Sperimentale - nel senso di Operativa e Verificata, Efficace e Funzionale - permette di rinnovare totalmente la prospettiva di ricerca, obbligando ad una 'conversione dei sensi', per la quale la realtà supposta esteriore viene annullata da un processo interiore di 'fissione nucleare controllata' che conduce ad un'Apocalisse percettiva, dove la percezione si rivela essere un processo inconscio di creazione relativa ininterrotta, come in parte ci suggeriscono le ultime conquiste della meccanica quantistica. Solo da tal punto in poi, da tale 'Inizio', le quattro discipline di cui sopra possono 'ospitare' contenuti, piccole 'opere', prodotti da Chi è uscito dal Regno della realtà illusoria e relativa, verso l'Assoluto, e pertanto in quella moltitudine - che solo chi è ridivenuto 'nessuno' può riconoscere e 'contare' - si possono trovare insegnamenti e mezzi, Idee e Parole, che trasportano forze ed energie veramente liberatrici. E' allora che un Corpus Letterario di Insegnamenti creati ad hoc, come sintesi di tutte le espressioni precedenti di tal natura, risulta estremamente Utile, come un concentrato di alimenti santi, in grado di guidare, se assorbiti ed elaborati attraverso atti conseguenti, ad esperienze di Campi di Resurrezione a Dimensioni dell'Essere in cui ridivengono possibili Contemplazioni Creatrici.",
+        "url": "/insegnamenti-e-sentieri-iniziatici/",
+        "immagine": "/img/home/Red-Sea-opened1.jpg"
+      },
+      {
+        "titolo": "Nuvole come Tappeti",
+        "sottotitolo": "Testimoni della Luce delle Luci",
+        "testo": "\"Per troppo tempo avete vissuto sulle Vette, ora è giunta l'ora di scendere a Valle e continuare a servire in molteplici forme l'Umanità, di cui, anche, fate parte. Allora ogni giorno il Grande Respiro, a cui da sempre appartenete, vi condurrà a poter vivere in Alto come in Basso, per compiere e permettere il Miracolo dell'Unità, nella Libertà dell'Amore.\"",
+        "url": "/nuvole-come-tappeti/",
+        "immagine": "/img/home/tappeto-di-nuvole-2-300x200.jpg"
+      }
+    ]
+  },
+  "articoli": {
+    "titolo": "\"La Fede viene dall'Ascolto\" - Comprensione, Morte e Resurrezione della Parola Creatrice",
+    "sottotitolo": "Nessuna Giusta Azione senza Vera Contemplazione, nessuna Giusta Contemplazione senza Vera Azione",
+    "pulsante": {
+      "testo": "Vai Oltre...",
+      "url": "/qabbalah-e-tradizione-ebraica/"
+    }
+  }
+}

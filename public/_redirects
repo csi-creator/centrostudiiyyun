@@ -1,0 +1,16 @@
+# Regole di redirect per Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/redirects/)
+
+# PDF e video stanno su Cloudflare R2, fuori dal repository.
+# Per cambiare servizio basta modificare l'indirizzo qui sotto.
+/pdf/*    https://R2-DA-CONFIGURARE.r2.dev/pdf/:splat    302
+/media/*  https://R2-DA-CONFIGURARE.r2.dev/media/:splat  302
+
+# Vecchi indirizzi WordPress -> nuovi indirizzi
+/blog/:pagina/                      /:pagina/                   301
+/cornerstones/registrazioni-video/  /registrazioni-video-e-audio/  301
+/cornerstones/:pagina/              /:pagina/                   301
+/cornerstones/prelievi-e-innesti-testuali-testi-e-link-download-e-book/:pagina/  /:pagina/  301
+/category/:categoria/               /:categoria/                301
+/2021/11/17/da-guenon-a-guenon/     /articoli/da-guenon-a-guenon/   301
+/2021/11/18/sephirot-hot-hot/       /articoli/sephirot-hot-hot/     301
+/2023/10/29/prova-bubu-settete/     /articoli/prova-bubu-settete/   301

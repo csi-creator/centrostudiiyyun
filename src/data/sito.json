@@ -1,0 +1,13 @@
+{
+  "titolo": "CENTRO STUDI IYYUN",
+  "motto": "Esperienze di Contemplazione Creativa",
+  "logo": "/img/home/logo.png",
+  "logo_piccolo": "/img/home/logo-piccolo.png",
+  "banner_predefinito": "/img/home/banner.jpg",
+  "citazione_footer": {
+    "testo": "\"Il n'y a pas de hors-texte.\"",
+    "traduzione": "('Non esiste un al di fuori del Testo.')",
+    "autore": "Jacques Derrida",
+    "opera": "Della grammatologia"
+  }
+}

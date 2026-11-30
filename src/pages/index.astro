@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import home from '../data/home.json';
+
+const { apertura, corone, sepher, articoli: sezArticoli } = home;
+
+const articoli = (await getCollection('articoli', ({ data }) => !data.bozza))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+// estratto: primo paragrafo di testo dell'articolo
+const estratto = (md: string | undefined) =>
+  (md ?? '').replace(/<[^>]+>/g, '').replace(/[#*_>`]/g, '').trim().split(/\n\s*\n/)[0]?.slice(0, 220) ?? '';
+
+const icone: Record<string, string> = {
+  incontri: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c.9-.3 1.9-.5 3-.5 2.8 0 4 2 4 5"/>',
+  libro: '<path d="M2 5c3-1.5 7-1.5 10 1v14c-3-2.5-7-2.5-10-1zM22 5c-3-1.5-7-1.5-10 1v14c3-2.5 7-2.5 10-1z"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
+};
+---
+<Base banner={false}>
+  <section class="hero" style={`background-image:url('${apertura.sfondo}')`}>
+    <div class="overlay"></div>
+    <div class="container">
+      <h2>{apertura.titolo}</h2>
+      <p>{apertura.testo}</p>
+      <div class="azioni">
+        {apertura.pulsanti.map((b) => (
+          <a class:list={['btn', { 'btn-light': b.stile === 'chiaro' }]} href={b.url}>{b.testo}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione">
+    <div class="container">
+      <div class="sezione-header">
+        <h2>{corone.titolo}</h2>
+        <div class="sep"></div>
+        <h5>{corone.sottotitolo}</h5>
+      </div>
+      <div class="corone">
+        {corone.voci.map((v) => (
+          <a class="corona" href={v.url}>
+            <span class="icona"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icone[v.icona] ?? icone.libro} /></span>
+            <h4>{v.titolo}</h4>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sepher" style={`background-image:url('${sepher.sfondo}')`}>
+    <div class="container">
+      <div class="sezione-header">
+        <h2>{sepher.titolo}</h2>
+        <div class="sep"></div>
+        <p>{sepher.sottotitolo}</p>
+      </div>
+      <div class="carosello" id="carosello">
+        {sepher.voci.map((v) => (
+          <article class="libro">
+            <div class="libro-testa">
+              <a href={v.url}><img src={v.immagine} alt="" loading="lazy" /></a>
+              <div>
+                <h3><a href={v.url}>{v.titolo}</a></h3>
+                {v.sottotitolo && <p class="sottotitolo">{v.sottotitolo}</p>}
+              </div>
+            </div>
+            {v.testo && <p class="testo">{v.testo}</p>}
+          </article>
+        ))}
+      </div>
+      <div class="carosello-nav">
+        <button type="button" data-dir="-1" aria-label="Precedente">←</button>
+        <button type="button" data-dir="1" aria-label="Successivo">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione">
+    <div class="container">
+      <div class="sezione-header">
+        <h2>{sezArticoli.titolo}</h2>
+        <div class="sep"></div>
+        <h5>{sezArticoli.sottotitolo}</h5>
+      </div>
+      <div class="articoli-home">
+        {articoli.map((a) => (
+          <article>
+            {a.data.immagine && <a href={`/articoli/${a.id}/`}><img src={a.data.immagine} alt="" loading="lazy" /></a>}
+            <div>
+              <h4><a href={`/articoli/${a.id}/`}>{a.data.title}</a></h4>
+              <p>{estratto(a.body)}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="centrato"><a class="btn" href={sezArticoli.pulsante.url}>{sezArticoli.pulsante.testo}</a></div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const c = document.getElementById('carosello');
+  document.querySelectorAll<HTMLButtonElement>('.carosello-nav button').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!c) return;
+      const step = (c.firstElementChild as HTMLElement | null)?.offsetWidth ?? 300;
+      c.scrollBy({ left: Number(b.dataset.dir) * (step + 24), behavior: 'smooth' });
+    }),
+  );
+</script>

@@ -1,0 +1,13 @@
+---
+import menu from '../data/menu.json';
+---
+<nav class="mappa" aria-label="Mappa del sito">
+  <ul>
+    {menu.map((v) => (
+      <li>
+        <a href={v.url}>{v.titolo}</a>
+        {v.figli && <ul>{v.figli.map((f) => <li><a href={f.url}>{f.titolo}</a></li>)}</ul>}
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -1,0 +1,22 @@
+---
+import pdfCatalogo from '../data/pdf.json';
+
+interface Props { ids: string[] }
+const { ids } = Astro.props;
+// "*" = tutti i PDF del catalogo
+const elenco = ids.includes('*') ? pdfCatalogo : ids.map((id) => pdfCatalogo.find((p) => p.id === id)).filter((p) => p !== undefined);
+---
+{elenco.length > 0 && (
+  <div class="pdf-list">
+    {elenco.map((p) => (
+      <article class="pdf-card">
+        <h3>{p.titolo}</h3>
+        {'descrizione' in p && p.descrizione && <p>{p.descrizione}</p>}
+        <p>PDF · {p.mb.toLocaleString('it-IT')} MB</p>
+        <div class="azioni">
+          <a class="btn" href={`/pdf/${p.file}`} target="_blank" rel="noopener">Leggi / Scarica</a>
+        </div>
+      </article>
+    ))}
+  </div>
+)}

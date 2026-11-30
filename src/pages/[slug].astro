@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PdfList from '../components/PdfList.astro';
+import Mappa from '../components/Mappa.astro';
+
+export async function getStaticPaths() {
+  const pagine = await getCollection('pagine', ({ data }) => !data.bozza);
+  return pagine.map((pagina) => ({ params: { slug: pagina.id }, props: { pagina } }));
+}
+
+const { pagina } = Astro.props;
+const { Content } = await render(pagina);
+const { title, header, pdfs, elenco } = pagina.data;
+const vuota = !pagina.body?.trim() && !pdfs && !elenco;
+
+const articoli = elenco === 'articoli'
+  ? (await getCollection('articoli', ({ data }) => !data.bozza)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  : [];
+const fmt = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long' });
+---
+<Base title={title} header={header}>
+  <article class="content">
+    <Content />
+    {vuota && <p class="page-meta">Contenuti in preparazione.</p>}
+    {pdfs && <PdfList ids={pdfs} />}
+    {elenco === 'mappa' && <Mappa />}
+    {elenco === 'articoli' && (
+      <ul class="lista-articoli">
+        {articoli.map((a) => (
+          <li>
+            <a href={`/articoli/${a.id}/`}>{a.data.title}</a>
+            <time datetime={a.data.date.toISOString()}>{fmt.format(a.data.date)}</time>
+          </li>
+        ))}
+      </ul>
+    )}
+  </article>
+</Base>

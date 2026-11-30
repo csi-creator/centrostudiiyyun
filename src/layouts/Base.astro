@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import menu from '../data/menu.json';
+import sito from '../data/sito.json';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** immagine di sfondo del banner; se assente usa quella predefinita */
+  header?: string;
+  /** false = niente banner (es. home) */
+  banner?: boolean;
+}
+const { title, description = sito.motto, header, banner = true } = Astro.props;
+const fullTitle = title ? `${title} – ${sito.titolo}` : `${sito.titolo} – ${sito.motto}`;
+const path = Astro.url.pathname;
+const isActive = (url: string) => (url === '/' ? path === '/' : path.startsWith(url));
+
+const articoli = (await getCollection('articoli', ({ data }) => !data.bozza))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(header ?? sito.logo, Astro.site)} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href={sito.logo_piccolo} type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label={sito.titolo}>
+          <img src={sito.logo} alt={sito.titolo} width="180" height="89" />
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+        <label for="nav-toggle" class="nav-burger" aria-label="Apri il menu"><span></span><span></span><span></span></label>
+        <nav class="main-nav" aria-label="Menu principale">
+          <ul>
+            {menu.map((voce) => (
+              <li class:list={[{ 'has-sub': voce.figli, active: isActive(voce.url) }]}>
+                <a href={voce.url}>{voce.titolo}</a>
+                {voce.figli && (
+                  <ul class="sub">
+                    {voce.figli.map((f) => (
+                      <li class:list={[{ active: isActive(f.url) }]}><a href={f.url}>{f.titolo}</a></li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    {banner && (
+      <section class="page-banner" style={`background-image:url('${header ?? sito.banner_predefinito}')`}>
+        <div class="overlay"></div>
+        <div class="container"><h1>{title}</h1></div>
+      </section>
+    )}
+
+    <main id="contenuto">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="quote">
+            <img src={sito.logo_piccolo} width="50" height="50" alt="" />
+            {sito.citazione_footer.testo}<br />{sito.citazione_footer.traduzione}
+          </p>
+          <p>{sito.citazione_footer.autore}, <cite>{sito.citazione_footer.opera}</cite></p>
+        </div>
+        <div>
+          <h3>Articoli recenti</h3>
+          <ul>{articoli.map((a) => <li><a href={`/articoli/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+        </div>
+        <div>
+          <h3>Esplora</h3>
+          <ul>
+            <li><a href="/mappa-guida-del-sito/">Mappa-guida del sito</a></li>
+            <li><a href="/testi-di-consultazione/">Testi di consultazione</a></li>
+            <li><a href="/chi-siamo/">Chi siamo</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-info">© {new Date().getFullYear()} {sito.titolo} – {sito.motto}</div>
+    </footer>
+  </body>
+</html>
